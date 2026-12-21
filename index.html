@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SAMEER Annual Sports 2026</title>
+<style>
+  :root { --navy:#0a1f4d; --royal:#1f5fbf; --orange:#ff7a1a; --white:#ffffff; --bg:#f3f6fc; --text:#16213a; --muted:#5d6883; --line:#dde4f2; --ok:#1d8a4a; --bad:#c0392b; --gold:#e8b30a; --silver:#9aa4b5; --bronze:#b5733a; }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; scroll-padding-top:80px; }
+  body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.5; }
+  a { color:var(--royal); }
+
+  /* Navigation */
+  .topbar { position:sticky; top:0; z-index:20; background:var(--white); box-shadow:0 2px 10px rgba(10,31,77,.08); }
+  .topbar-inner { max-width:1100px; margin:0 auto; display:flex; align-items:center; gap:14px; padding:8px 16px; }
+  .brand img { height:46px; width:auto; display:block; border-radius:6px; }
+  .brand-text { font-weight:700; color:var(--navy); font-size:.95rem; line-height:1.2; }
+  .brand-text small { display:block; color:var(--muted); font-weight:500; font-size:.72rem; }
+  .menu { margin-left:auto; display:flex; gap:4px; flex-wrap:wrap; }
+  .menu a { text-decoration:none; color:var(--navy); padding:8px 12px; border-radius:8px; font-size:.9rem; font-weight:600; }
+  .menu a:hover { background:var(--bg); color:var(--royal); }
+  .menu a.admin-link { background:var(--orange); color:var(--white); }
+
+  /* Hero */
+  .hero { background:linear-gradient(120deg,var(--navy) 0%,var(--royal) 100%); color:var(--white); padding:56px 16px 64px; position:relative; overflow:hidden; }
+  .hero::after { content:""; position:absolute; right:-80px; top:-80px; width:320px; height:320px; border-radius:50%; background:radial-gradient(circle,rgba(255,122,26,.45),transparent 70%); }
+  .hero-inner { max-width:1100px; margin:0 auto; position:relative; z-index:1; }
+  .eyebrow { color:#ffd3b0; text-transform:uppercase; letter-spacing:.12em; font-size:.8rem; font-weight:700; }
+  .hero h1 { font-size:clamp(2rem,5vw,3.4rem); margin:8px 0 10px; line-height:1.1; }
+  .hero p.tagline { font-size:1.05rem; opacity:.92; margin:0 0 18px; }
+  .dates { display:flex; gap:10px; flex-wrap:wrap; margin-bottom:24px; }
+  .dates span { background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.25); padding:6px 12px; border-radius:20px; font-size:.88rem; }
+  .btn { display:inline-block; padding:12px 22px; border-radius:10px; font-weight:700; text-decoration:none; border:0; cursor:pointer; font-size:.95rem; transition:transform .15s, box-shadow .15s; }
+  .btn:hover { transform:translateY(-2px); box-shadow:0 6px 16px rgba(0,0,0,.18); }
+  .btn-orange { background:var(--orange); color:var(--white); }
+  .btn-light { background:var(--white); color:var(--navy); margin-left:8px; }
+  .btn-primary { background:var(--royal); color:var(--white); }
+  .btn-small { padding:6px 12px; font-size:.8rem; border-radius:8px; border:1px solid var(--royal); background:transparent; color:var(--royal); cursor:pointer; }
+  .btn-danger { border-color:var(--bad); color:var(--bad); }
+
+  /* Stats */
+  .stats { max-width:1100px; margin:-36px auto 0; padding:0 16px; display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:14px; position:relative; z-index:2; }
+  .stat { background:var(--white); border-radius:14px; padding:18px; box-shadow:0 8px 24px rgba(10,31,77,.1); border-top:4px solid var(--orange); }
+  .stat .num { font-size:2rem; font-weight:800; color:var(--navy); }
+  .stat .lbl { color:var(--muted); font-size:.85rem; font-weight:600; }
+
+  main { max-width:1100px; margin:0 auto; padding:36px 16px; }
+  section.block { margin-bottom:44px; scroll-margin-top:80px; }
+  h2.title { font-size:1.6rem; color:var(--navy); margin:0 0 6px; }
+  p.sub { color:var(--muted); margin:0 0 18px; }
+
+  /* Venues and sports */
+  .venues { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:16px; }
+  .venue { background:var(--white); border-radius:16px; padding:22px; box-shadow:0 4px 16px rgba(10,31,77,.08); border-left:6px solid var(--royal); }
+  .venue h3 { margin:0 0 4px; color:var(--navy); }
+  .venue .when { color:var(--orange); font-weight:700; font-size:.9rem; margin-bottom:10px; }
+  .chips { display:flex; flex-wrap:wrap; gap:6px; }
+  .chip { background:var(--bg); color:var(--navy); padding:4px 10px; border-radius:14px; font-size:.82rem; font-weight:600; }
+  .sports { display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:14px; }
+  .sport { background:var(--white); border-radius:16px; padding:20px 16px; text-align:center; box-shadow:0 4px 14px rgba(10,31,77,.07); transition:transform .2s, box-shadow .2s; }
+  .sport:hover { transform:translateY(-4px); box-shadow:0 10px 24px rgba(10,31,77,.14); }
+  .sport .ico { width:64px; height:64px; margin:0 auto 10px; border-radius:50%; background:linear-gradient(135deg,var(--royal),var(--navy)); color:var(--white); display:flex; align-items:center; justify-content:center; font-size:1.8rem; }
+  .sport h4 { margin:0 0 4px; color:var(--navy); }
+  .sport p { margin:0; color:var(--muted); font-size:.82rem; }
+
+  /* Filters and tables */
+  .toolbar { display:flex; gap:10px; flex-wrap:wrap; margin-bottom:14px; }
+  select, input { font:inherit; padding:9px 10px; border:1px solid var(--line); border-radius:8px; background:var(--white); color:var(--text); }
+  .card { background:var(--white); border-radius:16px; padding:6px 14px; box-shadow:0 4px 16px rgba(10,31,77,.07); overflow-x:auto; }
+  table { width:100%; border-collapse:collapse; font-size:.92rem; }
+  th, td { text-align:left; padding:12px 8px; border-bottom:1px solid var(--line); }
+  th { color:var(--muted); font-size:.75rem; text-transform:uppercase; letter-spacing:.05em; }
+  .status { display:inline-block; padding:3px 10px; border-radius:12px; font-size:.75rem; font-weight:700; }
+  .st-up { background:#fff1e4; color:#b35200; }
+  .st-done { background:#dff5e8; color:var(--ok); }
+  .score { font-weight:800; color:var(--navy); white-space:nowrap; font-size:1.05rem; }
+  .venue-txt { color:var(--muted); font-size:.82rem; }
+  .empty { text-align:center; color:var(--muted); padding:30px 10px; }
+  .empty .big { font-size:2.2rem; }
+
+  /* Standings */
+  .board { display:grid; grid-template-columns:repeat(auto-fit,minmax(340px,1fr)); gap:16px; }
+  .board h3 { color:var(--navy); margin:14px 0 6px; font-size:1.05rem; }
+  .rank { display:inline-flex; width:28px; height:28px; border-radius:50%; align-items:center; justify-content:center; font-weight:800; font-size:.85rem; background:var(--bg); color:var(--navy); }
+  .r1 { background:var(--gold); color:#4a3500; }
+  .r2 { background:var(--silver); color:#1e2633; }
+  .r3 { background:var(--bronze); color:#fff; }
+  tr.top1 td { background:#fff9e0; }
+  tr.top2 td { background:#f3f5f9; }
+  tr.top3 td { background:#fbf0e6; }
+
+  /* Admin */
+  .lock { max-width:380px; margin:20px auto; text-align:center; background:var(--white); border-radius:16px; padding:28px; box-shadow:0 4px 16px rgba(10,31,77,.08); }
+  .lock input { width:100%; margin:12px 0; }
+  .form-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:12px; margin-bottom:12px; }
+  .form-grid label { display:block; font-size:.8rem; color:var(--muted); font-weight:600; margin-bottom:4px; }
+  .form-grid input, .form-grid select { width:100%; }
+  .scorebox { display:flex; gap:6px; align-items:center; }
+  .scorebox input { width:64px; padding:6px; }
+  .msg { font-size:.88rem; margin-top:8px; min-height:1.2em; }
+  .ok { color:var(--ok); } .bad { color:var(--bad); }
+
+  footer { background:var(--navy); color:#c9d3ea; text-align:center; padding:26px 16px; font-size:.85rem; }
+  footer strong { color:var(--white); }
+  @media (max-width:640px) { .menu a { padding:6px 8px; font-size:.82rem; } .brand-text { display:none; } .btn-light { margin:8px 0 0 0; display:inline-block; } }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#home"><img src="sameer-logo.png" alt="SAMEER logo"></a>
+    <div class="brand-text">SAMEER Annual Sports<small>Passion for Performance</small></div>
+    <nav class="menu">
+      <a href="#sports">Sports</a>
+      <a href="#schedule">Schedule</a>
+      <a href="#results">Results</a>
+      <a href="#standings">Standings</a>
+      <a href="#admin" class="admin-link">Admin</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" id="home">
+  <div class="hero-inner">
+    <div class="eyebrow">SAMEER · Official Annual Event</div>
+    <h1>SAMEER Annual Sports 2026</h1>
+    <p class="tagline">Passion for Performance – Play Hard. Play Fair. Play Together.</p>
+    <div class="dates">
+      <span>📅 23–24 Dec 2026 · Powai Campus</span>
+      <span>📅 28–29 Dec 2026 · IIT Gymkhana Ground</span>
+    </div>
+    <a class="btn btn-orange" href="#sports">Explore Events</a>
+    <a class="btn btn-light" href="#schedule">View Schedule</a>
+  </div>
+</section>
+
+<div class="stats">
+  <div class="stat"><div class="num" id="statSports">7</div><div class="lbl">Total Sports</div></div>
+  <div class="stat"><div class="num" id="statMatches">0</div><div class="lbl">Total Matches</div></div>
+  <div class="stat"><div class="num" id="statTeams">0</div><div class="lbl">Participating Teams / Players</div></div>
+  <div class="stat"><div class="num" id="statDone">0</div><div class="lbl">Completed Matches</div></div>
+</div>
+
+<main>
+
+<section class="block" id="sports">
+  <h2 class="title">Event Venues</h2>
+  <p class="sub">Two venues, two weekends of competition.</p>
+  <div class="venues">
+    <div class="venue">
+      <h3>SAMEER Powai Campus</h3>
+      <div class="when">23–24 December 2026</div>
+      <div class="chips"><span class="chip">Badminton</span><span class="chip">Volleyball</span><span class="chip">Throwball</span><span class="chip">Table Tennis</span><span class="chip">Chess</span><span class="chip">Carrom</span></div>
+    </div>
+    <div class="venue" style="border-left-color:var(--orange)">
+      <h3>IIT Gymkhana Ground</h3>
+      <div class="when">28–29 December 2026</div>
+      <div class="chips"><span class="chip">Relay Race</span></div>
+      <p class="venue-txt" style="margin:12px 0 0">Cricket is scored on the CricHeroes app.</p>
+    </div>
+  </div>
+
+  <h2 class="title" style="margin-top:36px">Sports</h2>
+  <p class="sub">Seven events across the two weekends.</p>
+  <div class="sports" id="sportCards"></div>
+</section>
+
+<section class="block" id="schedule">
+  <h2 class="title">Match Schedule</h2>
+  <p class="sub">Filter by sport or status to find your match.</p>
+  <div class="toolbar">
+    <select id="schedSport"></select>
+    <select id="schedStatus">
+      <option value="">All statuses</option>
+      <option value="up">Upcoming</option>
+      <option value="done">Completed</option>
+    </select>
+  </div>
+  <div class="card">
+    <table>
+      <thead><tr><th>Date</th><th>Time</th><th>Sport</th><th>Match</th><th>Venue</th><th>Status</th></tr></thead>
+      <tbody id="schedBody"></tbody>
+    </table>
+    <div class="empty" id="schedEmpty" style="display:none"><div class="big">🗓️</div>No matches scheduled yet.</div>
+  </div>
+</section>
+
+<section class="block" id="results">
+  <h2 class="title">Results</h2>
+  <p class="sub">Latest scores first.</p>
+  <div class="toolbar">
+    <select id="resSport"></select>
+  </div>
+  <div class="card">
+    <table>
+      <thead><tr><th>Date</th><th>Sport</th><th>Match</th><th>Score</th><th>Winner</th></tr></thead>
+      <tbody id="resBody"></tbody>
+    </table>
+    <div class="empty" id="resEmpty" style="display:none"><div class="big">🏅</div>No results entered yet.</div>
+  </div>
+</section>
+
+<section class="block" id="standings">
+  <h2 class="title">Standings</h2>
+  <p class="sub">Win = 2 points · Draw = 1 point · Loss = 0. Ranked by points, then wins.</p>
+  <div class="board" id="standingsBody"></div>
+</section>
+
+<section class="block" id="admin">
+  <h2 class="title">Organizer Admin</h2>
+  <p class="sub">Only organizers can add matches and enter scores.</p>
+  <div class="lock" id="lockBox">
+    <strong>Enter organizer PIN</strong>
+    <input type="password" id="pinInput" placeholder="PIN">
+    <button class="btn btn-primary" id="unlockBtn">Unlock</button>
+    <div class="msg bad" id="pinMsg"></div>
+  </div>
+
+  <div id="adminPanel" style="display:none">
+    <div class="card" style="padding:18px;margin-bottom:16px">
+      <h3 style="margin:0 0 12px;color:var(--navy)">Add Match</h3>
+      <div class="form-grid">
+        <div><label for="mGame">Sport</label><select id="mGame"></select></div>
+        <div><label for="mDate">Date</label><input type="date" id="mDate"></div>
+        <div><label for="mTime">Time</label><input type="time" id="mTime"></div>
+        <div><label for="mVenue">Venue</label><input type="text" id="mVenue" placeholder="e.g. Powai Campus"></div>
+        <div><label for="mA">Team / Player A</label><input type="text" id="mA" placeholder="Name"></div>
+        <div><label for="mB">Team / Player B</label><input type="text" id="mB" placeholder="Name"></div>
+      </div>
+      <button class="btn btn-primary" id="addMatchBtn">Add match</button>
+      <div class="msg" id="addMsg"></div>
+    </div>
+
+    <div class="card" style="padding:18px">
+      <h3 style="margin:0 0 6px;color:var(--navy)">Enter Scores</h3>
+      <p class="venue-txt" style="margin:0 0 10px">Higher score wins. Equal scores are a draw.</p>
+      <table>
+        <thead><tr><th>Match</th><th>Sport</th><th>Score</th><th></th></tr></thead>
+        <tbody id="adminBody"></tbody>
+      </table>
+      <div class="empty" id="adminEmpty" style="display:none">No matches yet. Add one above.</div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <strong>SAMEER Annual Sports 2026</strong><br>
+  Society for Applied Microwave Electronics Engineering &amp; Research (SAMEER)<br>
+  An Autonomous R&amp;D Institution under MeitY, Govt. of India
+</footer>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getFirestore, collection, doc, setDoc, deleteDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBAwxHbnJ43-l-5xttwvmSerT52r6OX18Y",
+  authDomain: "sameer-sports-2026.firebaseapp.com",
+  projectId: "sameer-sports-2026",
+  storageBucket: "sameer-sports-2026.firebasestorage.app",
+  messagingSenderId: "219296742609",
+  appId: "1:219296742609:web:94eb90acd1f37021bd99f0"
+};
+
+const db = getFirestore(initializeApp(firebaseConfig));
+const matchesCol = collection(db, "matches");
+
+const GAMES = [
+  { name: "Badminton", icon: "🏸", venue: "SAMEER Powai Campus", dates: "23–24 Dec" },
+  { name: "Volleyball", icon: "🏐", venue: "SAMEER Powai Campus", dates: "23–24 Dec" },
+  { name: "Throwball", icon: "🤾", venue: "SAMEER Powai Campus", dates: "23–24 Dec" },
+  { name: "Table Tennis", icon: "🏓", venue: "SAMEER Powai Campus", dates: "23–24 Dec" },
+  { name: "Chess", icon: "♟️", venue: "SAMEER Powai Campus", dates: "23–24 Dec" },
+  { name: "Carrom", icon: "🎯", venue: "SAMEER Powai Campus", dates: "23–24 Dec" },
+  { name: "Relay Race", icon: "🏃", venue: "IIT Gymkhana Ground", dates: "28–29 Dec" }
+];
+const PIN = "sameer2026"; // Change this before sharing
+
+let matches = [];
+let unlocked = false;
+
+onSnapshot(matchesCol, snap => {
+  matches = snap.docs.map(d => d.data());
+  render();
+  renderAdmin();
+}, err => alert("Could not connect to the database: " + err.message));
+
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmtDate = d => d ? new Date(d + "T00:00").toLocaleDateString("en-IN", { day:"numeric", month:"short", year:"numeric" }) : "";
+const hasResult = m => m.scoreA !== null && m.scoreB !== null;
+const winnerOf = m => !hasResult(m) ? "" : m.scoreA > m.scoreB ? m.a : m.scoreB > m.scoreA ? m.b : "Draw";
+const sortByDateTime = list => [...list].sort((x, y) => (x.date + x.time).localeCompare(y.date + y.time));
+const sportIcon = name => (GAMES.find(g => g.name === name) || {}).icon || "🏅";
+const statusTag = m => hasResult(m) ? `<span class="status st-done">Completed</span>` : `<span class="status st-up">Upcoming</span>`;
+
+function fillSelects() {
+  const all = `<option value="">All sports</option>` + GAMES.map(g => `<option>${esc(g.name)}</option>`).join("");
+  document.getElementById("schedSport").innerHTML = all;
+  document.getElementById("resSport").innerHTML = all;
+  document.getElementById("mGame").innerHTML = GAMES.map(g => `<option>${esc(g.name)}</option>`).join("");
+  document.getElementById("sportCards").innerHTML = GAMES.map(g => `
+    <div class="sport"><div class="ico">${g.icon}</div><h4>${esc(g.name)}</h4><p>${esc(g.venue)}<br>${esc(g.dates)} Dec 2026</p></div>`).join("");
+}
+
+function renderStats() {
+  const names = new Set();
+  matches.forEach(m => { names.add(m.a); names.add(m.b); });
+  document.getElementById("statMatches").textContent = matches.length;
+  document.getElementById("statTeams").textContent = names.size;
+  document.getElementById("statDone").textContent = matches.filter(hasResult).length;
+}
+
+function renderSchedule() {
+  const sport = document.getElementById("schedSport").value;
+  const status = document.getElementById("schedStatus").value;
+  const list = sortByDateTime(matches.filter(m =>
+    (!sport || m.game === sport) && (!status || (status === "done") === hasResult(m))));
+  document.getElementById("schedBody").innerHTML = list.map(m => `
+    <tr><td>${fmtDate(m.date)}</td><td>${esc(m.time)}</td><td>${sportIcon(m.game)} ${esc(m.game)}</td>
+    <td><strong>${esc(m.a)}</strong> vs <strong>${esc(m.b)}</strong></td>
+    <td class="venue-txt">${esc(m.venue)}</td><td>${statusTag(m)}</td></tr>`).join("");
+  document.getElementById("schedEmpty").style.display = list.length ? "none" : "block";
+}
+
+function renderResults() {
+  const sport = document.getElementById("resSport").value;
+  const list = sortByDateTime(matches.filter(m => hasResult(m) && (!sport || m.game === sport))).reverse();
+  document.getElementById("resBody").innerHTML = list.map(m => `
+    <tr><td>${fmtDate(m.date)}</td><td>${sportIcon(m.game)} ${esc(m.game)}</td>
+    <td>${esc(m.a)} vs ${esc(m.b)}</td>
+    <td class="score">${m.scoreA} – ${m.scoreB}</td>
+    <td><strong>${esc(winnerOf(m))}</strong></td></tr>`).join("");
+  document.getElementById("resEmpty").style.display = list.length ? "none" : "block";
+}
+
+function renderStandings() {
+  const medal = i => i === 0 ? "r1" : i === 1 ? "r2" : i === 2 ? "r3" : "";
+  document.getElementById("standingsBody").innerHTML = GAMES.map(g => {
+    const table = {};
+    matches.filter(m => m.game === g.name && hasResult(m)).forEach(m => {
+      [m.a, m.b].forEach(n => { if (!table[n]) table[n] = { name:n, p:0, w:0, d:0, l:0, pts:0 }; });
+      const A = table[m.a], B = table[m.b];
+      A.p++; B.p++;
+      if (m.scoreA > m.scoreB) { A.w++; B.l++; A.pts += 2; }
+      else if (m.scoreB > m.scoreA) { B.w++; A.l++; B.pts += 2; }
+      else { A.d++; B.d++; A.pts++; B.pts++; }
+    });
+    const rows = Object.values(table).sort((x, y) => y.pts - x.pts || y.w - x.w);
+    const body = rows.length ? `<div class="card" style="padding:0"><table>
+      <thead><tr><th>Rank</th><th>Team / Player</th><th>P</th><th>W</th><th>D</th><th>L</th><th>Pts</th></tr></thead><tbody>
+      ${rows.map((r, i) => `<tr class="${i < 3 ? "top" + (i+1) : ""}"><td><span class="rank ${medal(i)}">${i+1}</span></td>
+        <td><strong>${esc(r.name)}</strong></td><td>${r.p}</td><td>${r.w}</td><td>${r.d}</td><td>${r.l}</td><td><strong>${r.pts}</strong></td></tr>`).join("")}
+      </tbody></table></div>`
+      : `<div class="card empty"><div class="big">🏆</div>No completed matches yet.</div>`;
+    return `<div><h3>${sportIcon(g.name)} ${esc(g.name)}</h3>${body}</div>`;
+  }).join("");
+}
+
+function render() { renderStats(); renderSchedule(); renderResults(); renderStandings(); }
+
+document.getElementById("schedSport").addEventListener("change", renderSchedule);
+document.getElementById("schedStatus").addEventListener("change", renderSchedule);
+document.getElementById("resSport").addEventListener("change", renderResults);
+
+document.getElementById("unlockBtn").addEventListener("click", () => {
+  if (document.getElementById("pinInput").value === PIN) {
+    unlocked = true;
+    document.getElementById("lockBox").style.display = "none";
+    document.getElementById("adminPanel").style.display = "block";
+    renderAdmin();
+  } else {
+    document.getElementById("pinMsg").textContent = "Wrong PIN. Please try again.";
+  }
+});
+
+document.getElementById("addMatchBtn").addEventListener("click", async () => {
+  const msg = document.getElementById("addMsg");
+  const game = document.getElementById("mGame").value;
+  const date = document.getElementById("mDate").value;
+  const time = document.getElementById("mTime").value;
+  const venue = document.getElementById("mVenue").value.trim() || (GAMES.find(g => g.name === game) || {}).venue || "";
+  const a = document.getElementById("mA").value.trim();
+  const b = document.getElementById("mB").value.trim();
+  if (!date || !time || !a || !b) { msg.className = "msg bad"; msg.textContent = "Please fill date, time and both names."; return; }
+  if (a.toLowerCase() === b.toLowerCase()) { msg.className = "msg bad"; msg.textContent = "Both sides cannot be the same."; return; }
+  const id = String(Date.now()) + Math.floor(Math.random() * 1000);
+  try {
+    await setDoc(doc(db, "matches", id), { id, game, date, time, venue, a, b, scoreA: null, scoreB: null });
+    msg.className = "msg ok"; msg.textContent = "Match added and shared with everyone.";
+    document.getElementById("mA").value = ""; document.getElementById("mB").value = "";
+  } catch (e) { msg.className = "msg bad"; msg.textContent = "Save failed: " + e.message; }
+});
+
+function renderAdmin() {
+  if (!unlocked) return;
+  const list = sortByDateTime(matches);
+  document.getElementById("adminBody").innerHTML = list.map(m => `
+    <tr>
+      <td><strong>${esc(m.a)}</strong> vs <strong>${esc(m.b)}</strong><div class="venue-txt">${fmtDate(m.date)} · ${esc(m.time)}</div></td>
+      <td>${esc(m.game)}</td>
+      <td><div class="scorebox">
+        <input type="number" min="0" id="sa-${m.id}" value="${hasResult(m) ? m.scoreA : ""}">
+        <span>–</span>
+        <input type="number" min="0" id="sb-${m.id}" value="${hasResult(m) ? m.scoreB : ""}">
+      </div></td>
+      <td>
+        <button class="btn-small" onclick="saveResult('${m.id}')">Save</button>
+        <button class="btn-small btn-danger" onclick="deleteMatch('${m.id}', this)">Delete</button>
+      </td>
+    </tr>`).join("");
+  document.getElementById("adminEmpty").style.display = list.length ? "none" : "block";
+}
+
+window.saveResult = async function (id) {
+  const m = matches.find(x => x.id === id);
+  const sa = document.getElementById("sa-" + id).value;
+  const sb = document.getElementById("sb-" + id).value;
+  if (sa === "" || sb === "") { alert("Enter both scores."); return; }
+  await setDoc(doc(db, "matches", id), { ...m, scoreA: Number(sa), scoreB: Number(sb) });
+};
+
+window.deleteMatch = async function (id, btn) {
+  if (btn.dataset.confirm !== "yes") { btn.textContent = "Confirm?"; btn.dataset.confirm = "yes"; return; }
+  await deleteDoc(doc(db, "matches", id));
+};
+
+fillSelects();
+render();
+</script>
+</body>
+</html>
